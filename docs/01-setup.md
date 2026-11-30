@@ -39,4 +39,4 @@ The stack includes a backup container that writes database + attachments to a vo
 cd zammad-docker-compose && git pull && docker compose pull && docker compose up -d
 ```
 
-📸 `screenshots/docker-ps.png`, `screenshots/setup-wizard.png`
+📸 `screenshots/docker-ps.png` (`docker compose ps -a`), `screenshots/zammad-branding.png` (Admin → Settings → Branding, showing the organization name)
