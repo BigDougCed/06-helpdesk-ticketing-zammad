@@ -42,4 +42,4 @@ Local storage of large videos + OneDrive without Files On-Demand.
 - Proactive: compliance/report on devices with < 10 % free space
 
 ## Lab reproduction
-On CL01: created large dummy files (`fsutil file createnew C:\Users\test\Downloads\video.mp4 20000000000`) until the disk was nearly full; practised analysis and cleanup.
+On NW-WS-001: created large dummy files (`fsutil file createnew C:\Users\test\Downloads\video.mp4 20000000000`) until the disk was nearly full; practised analysis and cleanup.

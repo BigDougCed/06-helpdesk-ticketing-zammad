@@ -3,7 +3,7 @@
 Zammad provides an official Docker Compose stack (Zammad, PostgreSQL, Elasticsearch, Redis, Memcached, Nginx). I used it unchanged instead of writing my own, because that's what you would do in a real company: use the supported deployment.
 
 ## Requirements
-- Ubuntu Server 24.04 (LNX01 from project 01) with **at least 4 GB RAM** (Elasticsearch needs it; raise LNX01 from 2 GB with `Set-VMMemory LNX01 -StartupBytes 4GB -MaximumBytes 6GB` while the VM is off), or Docker Desktop on Windows
+- Ubuntu Server 24.04 (NW-LNX01 from project 01) with **at least 4 GB RAM** (Elasticsearch needs it; raise NW-LNX01 from 2 GB with `Set-VMMemory NW-LNX01 -StartupBytes 4GB -MaximumBytes 6GB` while the VM is off), or Docker Desktop on Windows
 - Docker Engine + Compose plugin
 
 ## Install Docker (Ubuntu)
@@ -29,7 +29,7 @@ cd zammad-docker-compose
 docker compose up -d
 docker compose ps          # wait until all containers are "healthy"/"running" (first start: several minutes)
 ```
-Open `http://<LNX01-IP>:8080` and run the setup wizard: organisation *NordLicht Handel GmbH*, admin account, e-mail channel (optional: a test mailbox from project 04).
+Open `http://<NW-LNX01-IP>:8080` and run the setup wizard: organisation *Northwind Handel GmbH*, admin account, e-mail channel (optional: a test mailbox from project 04).
 
 ## Backup
 The stack includes a backup container that writes database + attachments to a volume. It's included in the backup concept of [project 09](https://github.com/BigDougCed/09-linux-monitoring-backup).

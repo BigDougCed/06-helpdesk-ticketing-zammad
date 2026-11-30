@@ -3,7 +3,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Zammad-E16E2C?style=flat-square" alt="Zammad"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"> <img src="https://img.shields.io/badge/ITIL_4-4B2C83?style=flat-square" alt="ITIL 4"> <img src="https://img.shields.io/badge/Deutsch-000000?style=flat-square" alt="Deutsch"> <img src="https://img.shields.io/badge/English-012169?style=flat-square" alt="English"></p>
 
 > [!NOTE]
-> **Kurzfassung (DE):** Aufbau eines Service Desks mit dem Open-Source-Ticketsystem **Zammad** (Docker) für die fiktive *NordLicht Handel GmbH*: Gruppen, Rollen, Prioritäten P1–P4 mit **SLAs**, Makros, Textbausteine und Eskalationsregeln nach ITIL. Dazu **15 vollständig dokumentierte Tickets**, von Kontosperre über Phishing bis BitLocker-Wiederherstellung, jeweils mit Analyse, Lösung, Kundenkommunikation (Deutsch) und Präventionsmaßnahme. Jeder Fehler wurde im Lab nachgestellt.
+> **Kurzfassung (DE):** Aufbau eines Service Desks mit dem Open-Source-Ticketsystem **Zammad** (Docker) für die fiktive *Northwind Handel GmbH*: Gruppen, Rollen, Prioritäten P1–P4 mit **SLAs**, Makros, Textbausteine und Eskalationsregeln nach ITIL. Dazu **15 vollständig dokumentierte Tickets**, von Kontosperre über Phishing bis BitLocker-Wiederherstellung, jeweils mit Analyse, Lösung, Kundenkommunikation (Deutsch) und Präventionsmaßnahme. Jeder Fehler wurde im Lab nachgestellt.
 
 ## Goals
 - Run a realistic 1st/2nd-level service desk: intake → triage → troubleshooting → resolution → documentation
@@ -13,7 +13,7 @@
 ## Setup
 | Component | Value |
 |---|---|
-| Ticket system | Zammad (official Docker Compose stack) on LNX01 / Docker Desktop |
+| Ticket system | Zammad (official Docker Compose stack) on NW-LNX01 / Docker Desktop |
 | URL | `http://10.10.10.20:8080` |
 | Channels | E-mail (`helpdesk@`), phone (logged manually), web form |
 | Groups | `1st-Level Service Desk`, `2nd-Level Systems`, `2nd-Level M365 & Endpoint`, `Requests` |
@@ -67,7 +67,7 @@ Priority = **impact × urgency**; details and the escalation path are in [docs/0
 | 14 | [REQ-1014 Leaver: René Lefèvre](tickets/REQ-1014-offboarding.md) | Request | P4 | Offboarding AD + M365 + Intune |
 | 15 | [INC-1015 Projector: no signal, meeting in 10 min](tickets/INC-1015-projector.md) | Meeting room | P2 | HDMI, display modes, on-site support |
 
-> ℹ️ All tickets are **lab scenarios** for the fictional NordLicht company: no real customer data. Each fault was reproduced in my lab (see the *Lab reproduction* section of every ticket) and worked through in Zammad.
+> ℹ️ All tickets are **lab scenarios** for the fictional Northwind company: no real customer data. Each fault was reproduced in my lab (see the *Lab reproduction* section of every ticket) and worked through in Zammad.
 
 Each ticket follows the same [template](templates/ticket-template.md): symptoms → triage → troubleshooting → root cause → resolution → communication → prevention → **lab reproduction**.
 

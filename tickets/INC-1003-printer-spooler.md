@@ -17,7 +17,7 @@
 Department-wide, business impact (deliveries) → **P2**. First question: is the printer itself OK? Marek checked the display: "Ready", paper and toner OK, test page from the printer menu works → hardware fine, problem is the queue.
 
 ## Troubleshooting
-1. Print Management on DC01 (print server): queue `LAGER-MFP01` shows 23 jobs, first job "Error – Printing", 0 of 48 pages, 180 MB.
+1. Print Management on NW-DC01 (print server): queue `LAGER-MFP01` shows 23 jobs, first job "Error – Printing", 0 of 48 pages, 180 MB.
 2. Pinged the printer IP: OK. Opened the web interface: OK → network fine.
 3. Deleting the first job from the GUI hung in "Deleting".
 4. Restarted the spooler and cleared the stuck spool files:
@@ -43,4 +43,4 @@ Phone call to Marek at 10:40 ("you can print again"), followed by:
 - KB article [KB-EN-02 Clearing a stuck print queue](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/en/KB-EN-02-stuck-print-queue.md)
 
 ## Lab reproduction
-Installed a "Generic / Text Only" printer on DC01 pointing to a non-existent IP, shared it, printed a large PDF from CL01 → job stuck "Error – Printing", more jobs queued behind it. Cleared with the steps above.
+Installed a "Generic / Text Only" printer on NW-DC01 pointing to a non-existent IP, shared it, printed a large PDF from NW-WS-001 → job stuck "Error – Printing", more jobs queued behind it. Cleared with the steps above.

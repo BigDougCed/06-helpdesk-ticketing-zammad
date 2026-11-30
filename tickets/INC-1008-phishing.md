@@ -22,7 +22,7 @@ Credentials entered on a fake page = **assume compromise**. Thanked her for call
 3. Checked her mailbox for attacker persistence: **inbox rules** (`Get-InboxRule -Mailbox sophie.krueger`), forwarding (`Get-Mailbox | fl ForwardingSmtpAddress`), new MFA methods → nothing suspicious.
 
 ## Investigation & cleanup
-4. **Message trace**: the same e-mail went to 14 NordLicht users.
+4. **Message trace**: the same e-mail went to 14 Northwind users.
 5. Microsoft Defender › *Explorer* (Threat Explorer; or Content Search + `New-ComplianceSearchAction -Purge` without Defender P2) → **soft-deleted** the message from all 14 mailboxes.
 6. Blocked the sender domain and the URL (*Tenant Allow/Block List*), submitted the mail to Microsoft as phishing.
 7. Asked the other 13 recipients by short e-mail: "Did you click?" → nobody else did.

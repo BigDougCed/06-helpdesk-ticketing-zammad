@@ -36,4 +36,4 @@ New Outlook profile; old profile deleted after she confirmed that all mail, cale
 - KB article [KB-DE-02 Outlook startet nicht](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-02-outlook-startet-nicht.md)
 
 ## Lab reproduction
-On CL01 with an M365 user: closed Outlook during the first OST sync by killing the process (`taskkill /im outlook.exe /f`) several times, then renamed/corrupted the `.ost` in `%LOCALAPPDATA%\Microsoft\Outlook`. Outlook failed to load the profile; a new profile fixed it.
+On NW-WS-001 with an M365 user: closed Outlook during the first OST sync by killing the process (`taskkill /im outlook.exe /f`) several times, then renamed/corrupted the `.ost` in `%LOCALAPPDATA%\Microsoft\Outlook`. Outlook failed to load the profile; a new profile fixed it.

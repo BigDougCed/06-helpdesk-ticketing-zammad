@@ -19,12 +19,12 @@ Internet OK but internal names fail → classic **DNS** pattern. Only one PC →
 ## Troubleshooting
 1. Quick Assist session.
 2. `ipconfig /all`: IP `10.10.10.134` (DHCP, OK), gateway OK, but **DNS servers: 8.8.8.8, 8.8.4.4** instead of `10.10.10.10`.
-3. `nslookup dc01.corp.nordlicht.internal` → `Non-existent domain` (Google DNS doesn't know our internal domain).
+3. `nslookup nw-dc01.corp.northwind.internal` → `Non-existent domain` (Google DNS doesn't know our internal domain).
 4. `ping 10.10.10.10` → OK, so the network path is fine and only name resolution fails.
 5. Adapter properties: DNS set **manually**. He said a "YouTube tutorial to make the internet faster" told him to do it.
 
 ## Root cause
-Manually configured public DNS servers override the DHCP option 006 → internal names (`dc01`, `corp.nordlicht.internal`, intranet) can't be resolved.
+Manually configured public DNS servers override the DHCP option 006 → internal names (`nw-dc01`, `corp.northwind.internal`, intranet) can't be resolved.
 
 ## Resolution
 Set the adapter back to *Obtain DNS server address automatically*, then:
@@ -44,4 +44,4 @@ Drive A: reconnects, intranet loads. ✅
 - KB article [KB-DE-03 Netzlaufwerk nicht verbunden](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-03-netzlaufwerk.md)
 
 ## Lab reproduction
-On CL02: `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 8.8.8.8,8.8.4.4` → internet works, `\\DC01\Accounting` and `nslookup dc01` fail. Fixed with `-ResetServerAddresses`.
+On NW-WS-002: `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 8.8.8.8,8.8.4.4` → internet works, `\\NW-DC01\Accounting` and `nslookup nw-dc01` fail. Fixed with `-ResetServerAddresses`.

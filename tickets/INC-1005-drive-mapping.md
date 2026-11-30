@@ -37,4 +37,4 @@ Added to `GG_Sales`; user signed out and in again.
 - KB: "Why do I have to sign out after getting new permissions?"
 
 ## Lab reproduction
-Created a test user without `GG_Sales`, logged in on CL01 → no S:. Added the group, `gpupdate` only → still no S:. Sign-out/in → S: appears.
+Created a test user without `GG_Sales`, logged in on NW-WS-001 → no S:. Added the group, `gpupdate` only → still no S:. Sign-out/in → S: appears.

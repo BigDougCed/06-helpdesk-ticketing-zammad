@@ -18,7 +18,7 @@ Roles: `Agent` (1st level: full on 1st-Level + Requests, read on 2nd-level group
 | `Impact` | Select | Company · Department · Single user |
 
 ## SLAs (Admin › SLAs)
-One SLA per priority level, calendar "NordLicht business hours" (Mon–Fri 07–17, Thuringia holidays):
+One SLA per priority level, calendar "Northwind business hours" (Mon–Fri 07–17, Thuringia holidays):
 
 | SLA | Condition | First response | Update | Solution |
 |---|---|---|---|---|
