@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-09 08:30 via e-mail |
 | Requester | Anna Schmidt, Sales lead (for new hire Leyla Yılmaz) |
-| Category | Access › File share |
+| Category | Access – File share |
 | Priority | **P3**: single user, can get files from colleagues meanwhile |
 | SLA | ✅ response 08:41, resolved 09:15 |
 | Group / agent | 1st-Level Service Desk / Cedric |

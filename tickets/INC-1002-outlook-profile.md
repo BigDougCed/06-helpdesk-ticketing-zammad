@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-03 08:15 via e-mail (from phone) |
 | Requester | Sabine Weiß, Accounting |
-| Category | Client › Outlook |
+| Category | Client – Outlook |
 | Priority | **P3**: single user, Outlook on the web works as a workaround |
 | SLA | ✅ response 08:22, resolved 09:05 |
 | Group / agent | 1st-Level Service Desk / Cedric |

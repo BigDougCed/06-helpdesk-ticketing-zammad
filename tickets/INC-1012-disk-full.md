@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-17 11:30 via portal |
 | Requester | Marek Nowak, Warehouse |
-| Category | Client › Windows |
+| Category | Client – Windows |
 | Priority | **P3**: single user, PC slow but usable |
 | SLA | ✅ response 11:40, resolved 12:30 |
 | Group / agent | 1st-Level Service Desk / Cedric |

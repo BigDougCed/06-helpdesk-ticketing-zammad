@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-16 09:50 via Teams chat |
 | Requester | Anna Schmidt, Sales lead |
-| Category | Collaboration › Teams |
+| Category | Client – Teams |
 | Priority | **P3**: single user; customer call at 11:00, joined by phone as workaround |
 | SLA | ✅ response 09:52, resolved 10:15 |
 | Group / agent | 1st-Level Service Desk / Cedric |

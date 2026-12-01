@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-11 09:12 via phone |
 | Requester | Sophie Krüger, Warehouse |
-| Category | Security › Phishing |
+| Category | Security – Phishing |
 | Priority | **P2**: security incident, a password may be compromised |
 | SLA | Response 1 h / resolution 8 h: ✅ response 09:13, contained 09:35, closed 11:30 |
 | Group / agent | 1st-Level (intake) → 2nd-Level M365 & Endpoint / Cedric |

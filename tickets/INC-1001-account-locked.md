@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-02 07:42 via phone |
 | Requester | Jürgen Müller, Sales |
-| Category | Identity › Lockout |
+| Category | Identity – Lockout |
 | Priority | **P3**: single user, workaround (unlock) possible |
 | SLA | Response 4 h / resolution 2 BD: ✅ met (responded 07:45, resolved 09:10) |
 | Group / agent | 1st-Level Service Desk / Cedric |

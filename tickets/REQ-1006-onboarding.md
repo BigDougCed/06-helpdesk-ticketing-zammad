@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-02 11:00 via HR web form |
 | Requester | HR (on behalf of Anna Schmidt, Sales lead) |
-| Category | Request › Joiner |
+| Category | Request – Joiner |
 | Priority | **P4**: planned, start date 2026-11-09 |
 | SLA | ✅ resolution 5 BD: ready on 2026-11-06 |
 | Group / agent | Requests / Cedric |

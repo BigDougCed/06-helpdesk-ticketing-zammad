@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-19 10:00 via HR web form |
 | Requester | HR, approved by Marek Nowak (Warehouse lead) |
-| Category | Request › Leaver |
+| Category | Request – Leaver |
 | Priority | **P4**: planned; last working day 2026-11-20, account off at 17:00 |
 | SLA | ✅ done 2026-11-20 17:05 |
 | Group / agent | Requests / Cedric |

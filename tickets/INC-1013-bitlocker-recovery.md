@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-18 07:35 via phone |
 | Requester | Katrin Hoffmann, Managing Director |
-| Category | Endpoint › BitLocker |
+| Category | Endpoint – BitLocker |
 | Priority | **P2**: VIP, laptop unusable, board meeting at 09:00 |
 | SLA | ✅ response 07:36, resolved 07:50 |
 | Group / agent | 1st-Level Service Desk / Cedric |

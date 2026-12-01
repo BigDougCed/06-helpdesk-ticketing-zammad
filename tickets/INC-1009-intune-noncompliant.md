@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-12 08:05 via phone |
 | Requester | Kwame Mensah, Accounting |
-| Category | Endpoint › Intune |
+| Category | Endpoint – Intune |
 | Priority | **P3**: single user, webmail from another device works |
 | SLA | ✅ response 08:09, resolved 09:30 |
 | Group / agent | 2nd-Level M365 & Endpoint / Cedric |

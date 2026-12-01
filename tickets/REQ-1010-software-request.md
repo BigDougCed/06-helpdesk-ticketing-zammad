@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-13 14:10 via portal |
 | Requester | Sabine Weiß, Accounting |
-| Category | Request › Software |
+| Category | Request – Software |
 | Priority | **P4**: request, no outage |
 | SLA | ✅ resolution 5 BD: done 2026-11-17 |
 | Group / agent | Requests / Cedric |

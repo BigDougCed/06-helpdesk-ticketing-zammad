@@ -4,7 +4,7 @@
 |---|---|
 | Opened | 2026-11-10 07:55 via phone |
 | Requester | Thomas Becker, IT (yes, IT has tickets too) |
-| Category | Identity › MFA |
+| Category | Identity – MFA |
 | Priority | **P3**: single user; urgent for him, but webmail on his old phone still works |
 | SLA | ✅ response 07:58, resolved 08:20 |
 | Group / agent | 2nd-Level M365 & Endpoint / Cedric |

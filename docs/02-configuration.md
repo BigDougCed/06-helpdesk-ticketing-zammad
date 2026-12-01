@@ -1,52 +1,101 @@
 # 2 – Zammad configuration
 
-## Groups and roles
-| Group | Who | Handles |
-|---|---|---|
-| `1st-Level Service Desk` | All agents | Every new ticket lands here: intake, triage, standard fixes |
-| `2nd-Level Systems` | Server/AD admins | AD, servers, network, printing infrastructure |
-| `2nd-Level M365 & Endpoint` | Cloud/endpoint admins | Entra ID, Exchange Online, Intune |
-| `Requests` | 1st level | Onboarding, offboarding, software and hardware requests |
+Everything below is configured in **Admin** (German UI: **Verwaltung**). German menu names are in brackets.
 
-Roles: `Agent` (1st level: full on 1st-Level + Requests, read on 2nd-level groups), `Agent 2nd Level`, `Admin`.
+## Business hours (Calendars › Kalender)
+| Setting | Value |
+|---|---|
+| Name | `Northwind business hours` (default calendar) |
+| Time zone | Europe/Berlin |
+| Hours | Mon–Fri 07:00–17:00 |
+| Holidays | Germany |
 
-## Ticket attributes (Admin › Objects › Ticket)
-| Attribute | Type | Values |
-|---|---|---|
-| `Category` | Tree select | Identity › Lockout / Password / MFA · Client › Windows / Outlook / Teams · Network · Printing · Endpoint › Intune / BitLocker · Security › Phishing · Request › Joiner / Leaver / Software · Meeting room |
-| `Priority level` | Select | P1 Critical · P2 High · P3 Normal · P4 Low (used by SLAs; Zammad's built-in priority 1–3 is kept in sync with a trigger) |
-| `Impact` | Select | Company · Department · Single user |
+SLA timers only run inside these hours.
 
-## SLAs (Admin › SLAs)
-One SLA per priority level, calendar "Northwind business hours" (Mon–Fri 07–17, Thuringia holidays):
+## Groups (Groups › Gruppen)
+| Group | Handles |
+|---|---|
+| `1st-Level Service Desk` | Every new ticket lands here: intake, triage, standard fixes |
+| `2nd-Level Systems` | AD, servers, network, printing infrastructure |
+| `2nd-Level M365 & Endpoint` | Entra ID, Exchange Online, Intune |
+| `Requests` | Onboarding, offboarding, software and hardware requests |
+
+## Agents (Users › Benutzer)
+Group access is set per user (built-in role *Agent*):
+
+| Agent | Groups (full access) |
+|---|---|
+| Me (Admin) | All four groups |
+| Lena Vogel (fictional colleague) | 1st-Level Service Desk, Requests |
+| Tom Becker (fictional colleague) | 2nd-Level Systems, 2nd-Level M365 & Endpoint |
+
+## Custom ticket fields (System › Objects › Objekte › Ticket)
+| Name | Display | Format | Values (key → display) |
+|---|---|---|---|
+| `priority_level` | Priority level | Single selection (Einfachauswahl) | `p1` P1 Critical · `p2` P2 High · `p3` P3 Normal · `p4` P4 Low |
+| `impact` | Impact | Single selection | `company` Company · `department` Department · `single_user` Single user |
+| `ticket_category` | Category | Single selection | see list below |
+
+**Why a custom priority field?** Zammad has only three built-in priorities (low, normal, high); a service desk needs four. Triggers keep the built-in priority in sync (see below).
+
+**Why a flat category list instead of a tree?** Same reporting value, quicker for agents to pick, and simpler to maintain.
+
+| Key | Display |
+|---|---|
+| `identity_lockout` | Identity – Lockout |
+| `identity_password` | Identity – Password |
+| `identity_mfa` | Identity – MFA |
+| `access_fileshare` | Access – File share |
+| `client_windows` | Client – Windows |
+| `client_outlook` | Client – Outlook |
+| `client_teams` | Client – Teams |
+| `network` | Network |
+| `printing` | Printing |
+| `endpoint_intune` | Endpoint – Intune |
+| `endpoint_bitlocker` | Endpoint – BitLocker |
+| `security_phishing` | Security – Phishing |
+| `request_joiner` | Request – Joiner |
+| `request_leaver` | Request – Leaver |
+| `request_software` | Request – Software |
+| `meeting_room` | Meeting room |
+
+After adding fields: apply the pending changes on the Objects page (or `docker compose restart`), then check that the fields appear on a new ticket.
+
+*Optional next step:* make the three fields mandatory for agents with a **Core Workflow** (Verwaltung › Core Workflows).
+
+## SLAs (SLAs)
+One SLA per priority level, calendar *Northwind business hours*:
 
 | SLA | Condition | First response | Update | Solution |
 |---|---|---|---|---|
-| `SLA-P1` | Priority level = P1 | 15 min | 30 min | 4 h |
-| `SLA-P2` | Priority level = P2 | 1 h | 2 h | 8 h |
-| `SLA-P3` | Priority level = P3 | 4 h | 8 h | 20 h (2 business days) |
-| `SLA-P4` | Priority level = P4 | 8 h | – | 50 h (5 business days) |
+| `SLA-P1` | Priority level = P1 Critical | 15 min | 30 min | 4 h |
+| `SLA-P2` | Priority level = P2 High | 1 h | 2 h | 8 h |
+| `SLA-P3` | Priority level = P3 Normal | 4 h | 8 h | 20 h (2 business days) |
+| `SLA-P4` | Priority level = P4 Low | 8 h | – | 50 h (5 business days) |
 
-## Triggers
+## Triggers (Trigger)
 | Trigger | Condition | Action |
 |---|---|---|
-| Auto-reply on new ticket | New ticket via e-mail/web | E-mail to customer (template "First response", DE/EN) with ticket number |
-| Phishing fast lane | Subject or body contains "phishing", "verdächtig", "Link geklickt" | Priority level P2, Category Security › Phishing, notify 2nd-Level Systems |
-| P1 alert | Priority level changes to P1 | Notify all agents + IT lead; tag `major-incident` |
-| Sync built-in priority | Priority level P1/P2 → priority 3 high; P3 → 2 normal; P4 → 1 low | Set priority |
+| `Sync priority P1/P2` | Priority level is P1 Critical or P2 High | Priority → 3 high |
+| `Sync priority P3` | Priority level is P3 Normal | Priority → 2 normal |
+| `Sync priority P4` | Priority level is P4 Low | Priority → 1 low |
+| `Phishing fast lane` | Title contains `phishing` | Priority level → P2 High · Category → Security – Phishing · Group → 2nd-Level Systems |
 
-## Escalations / SLA alerts
-Admin › *Time accounting* on (minutes per ticket). *Escalation* notifications to the group owner at 80 % of the SLA time.
+**Not set up yet (needs an e-mail channel):** an auto-reply with the ticket number on new tickets, and a P1 alert to all agents. Both are the next improvement once a test mailbox from [project 04](https://github.com/BigDougCed/04-m365-entra-id) is connected.
 
-## Macros
-| Macro | Does |
+## Macros (Macros › Makros)
+| Macro | Actions |
 |---|---|
-| `Waiting for customer` | State *pending reminder* +2 business days, text "Ask for information" |
-| `Resolved – waiting for confirmation` | Internal note "Resolution documented", customer text "Solved", state *pending close* +3 days |
-| `Escalate to 2nd level` | Group change, internal note template (what was checked, logs, screenshots), owner empty |
-| `Password reset done` | Category Identity › Password, customer text (no password in the e-mail!), close |
+| `Waiting for customer` | State → pending reminder, +2 days |
+| `Resolved – waiting for confirmation` | State → pending close, +3 days |
+| `Escalate to 2nd level` | Group → 2nd-Level Systems · Owner → none |
+| `Password reset done` | Category → Identity – Password · State → closed |
 
-## Text modules (`::` shortcuts)
-`::hallo`, `::rueckfrage`, `::geloest`, `::fernwartung`, `::passwort`; contents in [templates/communication-de-en.md](../templates/communication-de-en.md).
+## Text modules (Text modules › Textbausteine)
+Type `::` plus the keyword in a reply: `::hallo`, `::rueckfrage`, `::fernwartung`, `::geloest`, `::passwort`.
+Texts: [templates/communication-de-en.md](../templates/communication-de-en.md).
+
+## Test
+Create a ticket titled "Test phishing email". Expected: it moves to 2nd-Level Systems, gets P2 High (built-in priority 3 high) and shows the SLA-P2 countdown.
 
 📸 `screenshots/groups.png`, `screenshots/sla.png`, `screenshots/triggers.png`, `screenshots/macro.png`
