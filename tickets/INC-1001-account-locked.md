@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-02 07:42 via phone |
+| Opened | 2026-12-03 16:30 via phone (Zammad #21011)|
 | Requester | Jürgen Müller, Sales |
 | Category | Identity – Lockout |
 | Priority | **P3**: single user, workaround (unlock) possible |
-| SLA | Response 4 h / resolution 2 BD: ✅ met (responded 07:45, resolved 09:10) |
+| SLA | Response 4 h / resolution 2 BD: ✅ met (responded 16:35, resolved 17:20) |
 | Group / agent | 1st-Level Service Desk / Cedric |
-| Time spent | 35 min |
+| Time spent | 45 min |
 
 ## Symptom
 > „Ich bin schon wieder gesperrt! Das passiert jetzt den dritten Morgen in Folge, seit ich mein Passwort geändert habe."
@@ -18,7 +18,7 @@ Single user, can't work, but an unlock helps immediately → P3. Pattern "since 
 
 ## Troubleshooting
 1. Verified identity (callback on the desk phone number from the directory).
-2. `.\Reset-HelpdeskPassword.ps1 -SamAccountName juergen.mueller -UnlockOnly` → `LockedOut: True`, `BadLogonCount: 5`, last bad password at 07:31.
+2. `Get-ADUser juergen.mueller -Properties LockedOut, BadLogonCount, LastBadPasswordAttempt` → `LockedOut: True`, `BadLogonCount: 5`, last bad password at 07:31.
 3. Looked for the **lockout source** on the PDC emulator (NW-DC01): Security log, **event ID 4740**:
    ```powershell
    Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 20 |
@@ -36,11 +36,22 @@ Stale saved credential on another computer kept authenticating with the old pass
 - Next morning checked again: no new 4740 events. ✅
 
 ## Customer communication
-> Guten Tag Herr Müller, die Ursache war ein alter, gespeicherter Zugang mit Ihrem früheren Kennwort am Thekenrechner im Vertrieb. Dieser hat jeden Morgen automatisch versucht, sich anzumelden, und Ihr Konto dadurch gesperrt. Wir haben den Eintrag entfernt. Sie müssen nichts weiter tun. Viele Grüße, IT-Service-Desk
+**Customer's report (by phone):**
+> „Ich bin schon wieder gesperrt! Das passiert jetzt den dritten Morgen in Folge, seit ich mein Passwort geändert habe."
+
+**First response:**
+> Guten Tag Herr Müller,
+> vielen Dank für Ihren Anruf. Ihr Anliegen ist unter der Ticketnummer INC-1001 erfasst. Ich habe Ihr Konto soeben entsperrt, Sie können sich wieder anmelden. Da die Sperre jeden Morgen erneut auftritt, suche ich jetzt nach der Ursache und melde mich spätestens heute bis 18:00 Uhr bei Ihnen.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution:**
+> Guten Tag Herr Müller,
+> die Ursache war ein alter, gespeicherter Zugang mit Ihrem früheren Kennwort am Thekenrechner im Vertrieb. Dieser hat jeden Morgen automatisch versucht, sich anzumelden, und Ihr Konto dadurch gesperrt. Wir haben den Eintrag entfernt. Sie müssen nichts weiter tun.
+> Viele Grüße, IT-Service-Desk
 
 ## Prevention / follow-up
 - KB article [KB-EN-01 Finding the source of an account lockout](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/en/KB-EN-01-account-lockout-source.md)
 - Shared PCs: GPO "Network access: Do not allow storage of passwords and credentials for network authentication" → change request CHG-0007
 
 ## Lab reproduction
-Mapped `\\NW-DC01\Sales` on NW-WS-001 as `juergen.mueller` with "remember credentials", changed his password on NW-WS-002, then ran `Get-ChildItem \\NW-DC01\Sales` 5× on NW-WS-001 → account locked, event 4740 with source NW-WS-001.
+Simulated. The domain isn't built yet; will be reproduced in project 02 (Active Directory).
