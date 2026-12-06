@@ -36,7 +36,15 @@ Manually configured public DNS servers override the DHCP option 006 → internal
 Drive A: reconnects, intranet loads. ✅
 
 ## Customer communication
-> Guten Tag Herr Mensah, an Ihrem PC war ein externer DNS-Server (Google) eingetragen. Dadurch hat Ihr PC unsere internen Server nicht mehr gefunden. Wir haben die Einstellung auf „automatisch" zurückgesetzt. Bitte ändern Sie Netzwerkeinstellungen nicht selbst. Wenn das Internet langsam ist, melden Sie sich gerne bei uns, wir schauen es uns an.
+**Customer's report (via portal):**
+> „Google und YouTube gehen, aber Laufwerk A: ist rot durchgestrichen und das Intranet lädt nicht. Bei der Kollegin geht alles."
+
+**Resolution:**
+> Guten Tag Herr Mensah,
+> vielen Dank für Ihre Geduld. Die Ursache ist gefunden und behoben: An Ihrem PC war ein externer DNS-Server eingetragen. Dadurch hat Ihr PC zwar das Internet erreicht, aber unsere internen Server, also Laufwerk A: und das Intranet, nicht mehr gefunden.
+> Wir haben die Einstellung wieder auf „automatisch" zurückgesetzt. Laufwerk A: und das Intranet sollten jetzt wieder funktionieren. Sie müssen nichts weiter tun.
+> Eine kleine Bitte: Ändern Sie Netzwerkeinstellungen bitte nicht selbst, auch wenn eine Anleitung im Internet das empfiehlt. Wenn Ihnen das Internet langsam vorkommt, melden Sie sich gerne bei uns, wir schauen es uns gemeinsam an.
+> Viele Grüße, Ihr IT-Service-Desk
 
 ## Prevention / follow-up
 - Standard users shouldn't be able to change adapter settings → GPO `U_Control_Panel_Restrict` + "Prohibit access to properties of a LAN connection"; check that this user isn't a local admin (he was: removed, see `C_Local_Admins`).
