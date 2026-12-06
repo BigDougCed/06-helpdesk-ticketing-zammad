@@ -26,14 +26,13 @@ Internet OK but internal names fail → classic **DNS** pattern. Only one PC →
 ## Root cause
 Manually configured public DNS servers override the DHCP option 006 → internal names (`nw-dc01`, `corp.northwind.internal`, intranet) can't be resolved.
 
-## Resolution
-Set the adapter back to *Obtain DNS server address automatically*, then:
-```cmd
-ipconfig /flushdns
-ipconfig /renew
-ipconfig /registerdns
-gpupdate /force
-```
+**Resolution:**
+> Guten Tag Herr Mensah,
+> vielen Dank für Ihre Geduld. Die Ursache ist gefunden und behoben: An Ihrem PC war ein externer DNS-Server eingetragen. Dadurch hat Ihr PC zwar das Internet erreicht, aber unsere internen Server, also Laufwerk A: und das Intranet, nicht mehr gefunden.
+> Wir haben die Einstellung wieder auf „automatisch" zurückgesetzt. Laufwerk A: und das Intranet sollten jetzt wieder funktionieren. Sie müssen nichts weiter tun.
+> Eine kleine Bitte: Ändern Sie Netzwerkeinstellungen bitte nicht selbst, auch wenn eine Anleitung im Internet das empfiehlt. Wenn Ihnen das Internet langsam vorkommt, melden Sie sich gerne bei uns, wir schauen es uns gemeinsam an.
+> Viele Grüße, Ihr IT-Service-Desk
+
 Drive A: reconnects, intranet loads. ✅
 
 ## Customer communication
@@ -44,4 +43,24 @@ Drive A: reconnects, intranet loads. ✅
 - KB article [KB-DE-03 Netzlaufwerk nicht verbunden](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-03-netzlaufwerk.md)
 
 ## Lab reproduction
-On NW-WS-002: `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 8.8.8.8,8.8.4.4` → internet works, `\\NW-DC01\Accounting` and `nslookup nw-dc01` fail. Fixed with `-ResetServerAddresses`.
+**Partially reproduced** on NW-WS-001 (the lab has no internal domain yet, so I reproduced the
+"wrong DNS server" fault itself):
+- Broke it: `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 10.99.99.99`
+- Diagnosed it: `ipconfig /all` (wrong DNS) → `Test-NetConnection 1.1.1.1 -Port 443` OK (network fine)
+  → `Resolve-DnsName microsoft.com` fails → `Resolve-DnsName microsoft.com -Server 1.1.1.1` works (DNS server is the cause)
+- Fixed it: `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ResetServerAddresses`, `ipconfig /flushdns`
+
+**Internal note in Zammad (#21012):**
+> Fehleranalyse:
+> 1. `ipconfig /all`: DNS-Server 10.99.99.99 (manuell eingetragen, falsch). IP und Gateway OK.
+> 2. `Test-NetConnection 1.1.1.1 -Port 443`: erfolgreich → Netzwerk/Internet per IP funktioniert.
+> 3. `Resolve-DnsName microsoft.com`: Timeout → Namensauflösung schlägt fehl.
+> 4. `Resolve-DnsName microsoft.com -Server 1.1.1.1`: erfolgreich → Problem ist der eingetragene DNS-Server.
+>
+> Ursache: DNS-Server manuell gesetzt, überschreibt die automatische Einstellung (DHCP).
+> Maßnahme: DNS auf automatisch zurücksetzen, DNS-Cache leeren.
+
+![DNS broken](../screenshots/inc-1004-dns-broken.png)
+![DNS fixed](../screenshots/inc-1004-dns-fixed.png)
+
+Full reproduction with internal names (`nw-dc01`, file shares) follows once the domain is built in project 02.
