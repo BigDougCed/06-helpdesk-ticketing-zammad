@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-05 13:20 via portal |
+| Opened | 2026-12-04 14:30 via portal (Zammad #21012)|
 | Requester | Kwame Mensah, Accounting |
 | Category | Network |
 | Priority | **P3**: single user, colleagues' PCs work |
-| SLA | ✅ response 13:31, resolved 13:55 |
+| SLA | ✅ response 14:35, resolved 15:20 |
 | Group / agent | 1st-Level Service Desk / Cedric |
-| Time spent | 25 min |
+| Time spent | 60 min |
 
 ## Symptom
 > „Google und YouTube gehen, aber Laufwerk A: ist rot durchgestrichen und das Intranet lädt nicht. Bei der Kollegin geht alles."
