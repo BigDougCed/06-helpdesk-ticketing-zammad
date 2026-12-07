@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-03 08:15 via e-mail (from phone) |
+| Opened | 2026-12-07 13:30 via phone (Zammad #21015) |
 | Requester | Sabine Weiß, Accounting |
 | Category | Client – Outlook |
 | Priority | **P3**: single user, Outlook on the web works as a workaround |
-| SLA | ✅ response 08:22, resolved 09:05 |
+| SLA | Response 4 h / resolution 2 BD: ✅ met (responded 13:32, resolved 13:37) |
 | Group / agent | 1st-Level Service Desk / Cedric |
-| Time spent | 40 min |
+| Time spent | 30 min |
 
 ## Symptom
 > „Outlook öffnet sich kurz und schließt sich sofort wieder. Ich brauche dringend meine E-Mails für den Monatsabschluss."
@@ -30,10 +30,37 @@ Corrupted Outlook profile / OST after a forced shutdown (she held the power butt
 New Outlook profile; old profile deleted after she confirmed that all mail, calendar and shared mailbox `buchhaltung@` were back. Signatures copied from `%APPDATA%\Microsoft\Signatures`.
 
 ## Customer communication
-> Guten Tag Frau Weiß, Ihr Outlook-Profil war beschädigt, vermutlich durch das erzwungene Ausschalten am Freitag. Wir haben ein neues Profil eingerichtet. Ihre E-Mails liegen sicher in der Cloud und sind vollständig wieder da. Ihre Signatur haben wir übernommen. Tipp: Bitte den Laptop nach Möglichkeit über *Start › Herunterfahren* ausschalten.
+**Customer's report (by phone):**
+> „Outlook öffnet sich kurz und schließt sich sofort wieder. Ich brauche dringend meine E-Mails für den Monatsabschluss."
+
+**First response (workaround first, so she can keep working):**
+> Guten Tag Frau Weiß,
+> vielen Dank für Ihren Anruf. Ihr Anliegen ist unter der Ticketnummer #21015 erfasst.
+> Damit Sie sofort mit dem Monatsabschluss weiterarbeiten können: Öffnen Sie bitte im Browser outlook.office.com und melden Sie sich mit Ihrem gewohnten Konto an. Dort finden Sie alle Ihre E-Mails, Ihren Kalender und das Postfach „buchhaltung@".
+> Parallel verbinde ich mich per Fernwartung mit Ihrem PC und kümmere mich um das Outlook-Programm. Ich melde mich spätestens heute um 14:30 Uhr wieder.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution:**
+> Guten Tag Frau Weiß,
+> Outlook funktioniert wieder. Ursache war ein beschädigtes Outlook-Profil, wahrscheinlich durch das harte Ausschalten des Laptops am Freitag.
+> Wir haben ein neues Profil eingerichtet. Ihre E-Mails, Ihr Kalender, das Postfach „buchhaltung@" und Ihre Signaturen sind wieder da. Beim ersten Start kann es etwa 10 Minuten dauern, bis alle E-Mails geladen sind.
+> Tipp: Wenn der Laptop einmal hängt, halten Sie die Ein/Aus-Taste bitte nur als letzte Möglichkeit gedrückt. Rufen Sie uns gerne vorher an, dann schauen wir gemeinsam.
+> Viel Erfolg beim Monatsabschluss!
+> Viele Grüße, IT-Service-Desk
+
+**Internal note in Zammad (#21015):**
+> Fehleranalyse (Fernwartung):
+> 1. `outlook.exe /safe` → startet im abgesicherten Modus → Verdacht: Add-in oder Profil.
+> 2. COM-Add-ins: PDF-Add-in (letzte Woche installiert) deaktiviert → normaler Start stürzt weiterhin ab → nicht das Add-in.
+> 3. Ereignisanzeige → Anwendung: Ereignis 1000, `OUTLOOK.EXE`, fehlerhaftes Modul `mso*.dll` beim Laden des Profils.
+> 4. Benutzerin hat am Freitag den Laptop per Ein/Aus-Taste hart ausgeschaltet → Profil/OST vermutlich beschädigt.
+>
+> Maßnahme: neues Outlook-Profil anlegen (Systemsteuerung → E-Mail → Profile anzeigen → Hinzufügen), als Standard setzen, Signaturen aus `%APPDATA%\Microsoft\Signatures` übernehmen.
+
+**Lesson learned:** my first reply went out with an unfilled `[Uhrzeit]` placeholder. I corrected it, and I now re-read every customer message for leftover placeholders, and check internal vs. public, before sending.
 
 ## Prevention / follow-up
 - KB article [KB-DE-02 Outlook startet nicht](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-02-outlook-startet-nicht.md)
 
 ## Lab reproduction
-On NW-WS-001 with an M365 user: closed Outlook during the first OST sync by killing the process (`taskkill /im outlook.exe /f`) several times, then renamed/corrupted the `.ost` in `%LOCALAPPDATA%\Microsoft\Outlook`. Outlook failed to load the profile; a new profile fixed it.
+**Simulated.** There is no Outlook in the lab yet. The ticket was worked in Zammad (#21015) as a phone ticket. Reproduction (corrupting the OST/profile of a Microsoft 365 user on NW-WS-001, then fixing it with a new profile) follows with Microsoft 365 in project 04.
