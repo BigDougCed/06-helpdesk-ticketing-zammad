@@ -56,7 +56,6 @@ Display mode Duplicate, adapter replaced, faulty adapter labelled "defekt" and r
 ## Prevention / follow-up
 - Meeting-room kit check every Monday (adapters, batteries of the presenter, HDMI cable)
 - Laminated quick guide on the table: "Präsentieren in 3 Schritten" → KB article [KB-DE-07 Beamer / Bildschirm verbinden](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-07-beamer-verbinden.md)
-- Background: I did this regularly for events with up to 150 participants at Hochschule Schmalkalden
 
 ## Lab reproduction
 **Simulated.** Hardware problem, not reproducible in a VM. The ticket was worked in Zammad (#21017) as a phone ticket with an on-site visit. The display-mode part can be shown on any laptop with an external monitor and **Win + P**.
