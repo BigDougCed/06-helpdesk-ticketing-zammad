@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-09 08:30 via e-mail |
+| Opened | 2026-12-07 14:02 via phone (Zammad #21016) |
 | Requester | Anna Schmidt, Sales lead (for new hire Leyla Yılmaz) |
 | Category | Access – File share |
 | Priority | **P3**: single user, can get files from colleagues meanwhile |
-| SLA | ✅ response 08:41, resolved 09:15 |
+| SLA | Response 4 h / resolution 2 BD: ✅ met (responded 14:03, resolved 14:05) |
 | Group / agent | 1st-Level Service Desk / Cedric |
-| Time spent | 20 min |
+| Time spent | 15 min |
 
 ## Symptom
 > „Frau Yılmaz hat heute ihren ersten Tag, aber sie sieht das Vertriebslaufwerk S: nicht. Alle anderen im Team haben es."
@@ -30,11 +30,37 @@ Wrong department value in the HR CSV → onboarding skipped the group membership
 Added to `GG_Sales`; user signed out and in again.
 
 ## Customer communication
-> Guten Tag Frau Schmidt, Frau Yılmaz fehlte die Berechtigung für das Vertriebslaufwerk. Wir haben sie ergänzt. Nach einer Ab- und Anmeldung ist Laufwerk S: jetzt verfügbar. Herzlich willkommen an Frau Yılmaz!
+**Report from the team lead (by phone):**
+> „Frau Yılmaz hat heute ihren ersten Tag, aber sie sieht das Vertriebslaufwerk S: nicht. Alle anderen im Team haben es."
+
+**First response (with a workaround for the new colleague):**
+> Guten Tag Frau Schmidt,
+> vielen Dank für Ihre Meldung. Ihr Anliegen ist unter der Ticketnummer #21016 erfasst.
+> Bis das Laufwerk da ist, kann Frau Yılmaz benötigte Dateien gerne von Kolleginnen und Kollegen per Teams erhalten.
+> Ich prüfe jetzt die Berechtigungen ihres neuen Kontos und melde mich spätestens heute um 16:00 Uhr bei Ihnen.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution (with the one step the user must do herself):**
+> Guten Tag Frau Schmidt,
+> das Laufwerk S: ist für Frau Yılmaz jetzt freigeschaltet. Bei der Einrichtung ihres Kontos wurde die Vertriebsgruppe versehentlich nicht zugewiesen. Das haben wir nachgeholt.
+> Wichtig: Frau Yılmaz muss sich einmal an ihrem PC abmelden und wieder anmelden (Start → Profilbild → Abmelden). Erst dann erscheint das Laufwerk S:.
+> Wir sorgen außerdem dafür, dass das bei künftigen neuen Kolleginnen und Kollegen nicht mehr passiert.
+> Ein guter Start für Frau Yılmaz!
+> Viele Grüße, IT-Service-Desk
+
+**Internal note in Zammad (#21016):**
+> Fehleranalyse:
+> 1. `Get-ADPrincipalGroupMembership leyla.yilmaz` → nur „Domain Users", NICHT in `GG_Sales`.
+> 2. Onboarding-Log: „FAILED ... Add-ADGroupMember: The specified group does not exist". In der HR-CSV stand als Abteilung „Vertrieb" statt „Sales" → Gruppenschritt wurde übersprungen.
+> 3. Behoben: `Add-ADGroupMember GG_Sales -Members leyla.yilmaz`.
+> 4. `gpupdate /force` → S: fehlt weiterhin. Grund: Gruppenmitgliedschaften stehen im Kerberos-Ticket, das nur bei der Anmeldung erstellt wird. `whoami /groups` zeigt `GG_Sales` noch nicht.
+>
+> Maßnahme: Benutzerin muss sich einmal ab- und wieder anmelden.
+> Folgeaufgabe: HR bitten, in der CSV die englischen Abteilungsnamen zu verwenden.
 
 ## Prevention / follow-up
-- Improvement for `New-UserOnboarding.ps1`: validate the `Department` column against the list of OUs **before** creating anything → **implemented** as `Test-NLNewHireRow` in [project 03](https://github.com/BigDougCed/03-powershell-ad-automation) (the whole CSV is checked first; nothing is created if one row is wrong).
+- Improvement for `New-UserOnboarding.ps1`: validate the `Department` column against the list of OUs **before** creating anything → validation function `Test-NLNewHireRow` prepared in [project 03](https://github.com/BigDougCed/03-powershell-ad-automation) (the whole CSV is checked first; nothing is created if one row is wrong). To be tested in the lab once the domain is built.
 - KB: "Why do I have to sign out after getting new permissions?"
 
 ## Lab reproduction
-Created a test user without `GG_Sales`, logged in on NW-WS-001 → no S:. Added the group, `gpupdate` only → still no S:. Sign-out/in → S: appears.
+**Simulated.** The domain isn't built yet. The ticket was worked in Zammad (#21016) as a phone ticket. Planned reproduction in project 02 (Active Directory): create a test user without `GG_Sales`, sign in on NW-WS-001 → no S:; add the group and run only `gpupdate` → still no S:; sign out and in → S: appears, `whoami /groups` lists `GG_Sales`.
