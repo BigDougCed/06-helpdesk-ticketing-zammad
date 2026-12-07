@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-24 09:50 via phone |
+| Opened | 2026-12-07 14:53 via phone (Zammad #21017) |
 | Requester | Anna Schmidt, Sales lead |
 | Category | Meeting room |
 | Priority | **P2**: customer presentation at 10:00, external visitors waiting |
-| SLA | ✅ response immediately, resolved 09:57 (on-site) |
+| SLA | Response 1 h / resolution 8 h: ✅ met (responded 14:54, resolved 14:55, on site before the visitors arrived) |
 | Group / agent | 1st-Level Service Desk / Cedric (on-site) |
-| Time spent | 15 min |
+| Time spent | 20 min |
 
 ## Symptom
 > „Der Beamer im Besprechungsraum zeigt ‚Kein Signal'. Der Kunde kommt in zehn Minuten!"
@@ -30,8 +30,28 @@ Wrong display mode on the laptop + a faulty USB-C adapter.
 Display mode Duplicate, adapter replaced, faulty adapter labelled "defekt" and removed.
 
 ## Customer communication
-On site + short note in the ticket:
-> Guten Tag Frau Schmidt, der Laptop war auf „Nur PC-Bildschirm" eingestellt, und der USB-C-Adapter im Raum war defekt. Mit der Tastenkombination **Windows + P** können Sie die Anzeige jederzeit selbst auf „Duplizieren" stellen. Ein Ersatzadapter liegt jetzt im Raum.
+**Customer's report (by phone):**
+> „Der Beamer im Besprechungsraum zeigt ‚Kein Signal'. Der Kunde kommt in zehn Minuten!"
+
+**First response (short, because she's under time pressure):**
+> Guten Tag Frau Schmidt,
+> ich bin in 2 Minuten bei Ihnen im Besprechungsraum. Ihr Anliegen ist unter der Ticketnummer #21017 erfasst.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution (after the fix on site):**
+> Guten Tag Frau Schmidt,
+> viel Erfolg bei Ihrem Kundentermin! Kurz zur Info: Ihr Laptop war auf „Nur PC-Bildschirm" eingestellt, und der USB-C-Adapter im Raum war defekt. Ein Ersatzadapter liegt jetzt im Raum.
+> Tipp für das nächste Mal: Mit der Tastenkombination Windows + P können Sie die Anzeige jederzeit selbst auf „Duplizieren" stellen.
+> Viele Grüße, IT-Service-Desk
+
+**Internal note in Zammad (#21017):**
+> Vor Ort, schnellste Prüfungen zuerst:
+> 1. Eingang am Beamer stand auf HDMI 2, Kabel steckt in HDMI 1 → umgeschaltet → weiterhin kein Signal.
+> 2. Windows + P am Laptop: „Nur PC-Bildschirm" (zuletzt zu Hause mit Monitor genutzt) → „Duplizieren" → Bild da, aber flackert.
+> 3. Flackern → USB-C-auf-HDMI-Adapter getauscht (Ersatz aus dem Raumkoffer) → Bild stabil.
+> 4. Auflösung auf 1920×1080 (native Auflösung des Beamers), Ton über HDMI für das Kundenvideo geprüft.
+>
+> Ursache: falscher Anzeigemodus am Laptop + defekter USB-C-Adapter. Defekten Adapter als „defekt" beschriftet und entfernt. Erledigt vor Eintreffen der Besucher.
 
 ## Prevention / follow-up
 - Meeting-room kit check every Monday (adapters, batteries of the presenter, HDMI cable)
@@ -39,4 +59,4 @@ On site + short note in the ticket:
 - Background: I did this regularly for events with up to 150 participants at Hochschule Schmalkalden
 
 ## Lab reproduction
-Not reproducible in a VM. Practised with a laptop, an external monitor and Win + P; the adapter fault was simulated by a loose cable.
+**Simulated.** Hardware problem, not reproducible in a VM. The ticket was worked in Zammad (#21017) as a phone ticket with an on-site visit. The display-mode part can be shown on any laptop with an external monitor and **Win + P**.
