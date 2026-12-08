@@ -17,7 +17,7 @@
 Error text = Conditional Access **CA005 (require compliant device)**. Single user → P3.
 
 ## Troubleshooting
-1. Intune › *Devices › NL-5CD31… › Device compliance* → `WIN-Compliance-Baseline`: **Require BitLocker: Not compliant**, everything else compliant.
+1. Intune › *Devices › NW-NB-002 › Device compliance* → `WIN-Compliance-Baseline`: **Require BitLocker: Not compliant**, everything else compliant.
 2. Asked why: he got a **replacement SSD** from the vendor's warranty service yesterday, so the drive is new and unencrypted.
 3. On the device: `manage-bde -status C:` → *Protection Off, Fully Decrypted*. BitLocker policy was pending because the device had not rebooted since.
 4. Company Portal › *Check status* → sync; restarted → BitLocker started silently, recovery key escrowed to Entra (checked: new key ID under the device).
