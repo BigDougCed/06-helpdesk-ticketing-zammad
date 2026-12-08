@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-02 11:00 via HR web form |
+| Opened | 2026-12-08 13:12 via phone (Zammad #21023); start date 2026-12-14 |
 | Requester | HR (on behalf of Anna Schmidt, Sales lead) |
 | Category | Request – Joiner |
-| Priority | **P4**: planned, start date 2026-11-09 |
-| SLA | ✅ resolution 5 BD: ready on 2026-11-06 |
+| Priority | **P4**: planned, start date 2026-12-14 |
+| SLA | Resolution 5 BD: ✅ met (responded 13:12, ready 13:15, promised by Fri 2026-12-11) |
 | Group / agent | Requests / Cedric |
-| Time spent | 50 min |
+| Time spent | 15 min |
 
 ## Request
 > Neue Mitarbeiterin: Leyla Yılmaz, Vertriebsassistentin, Start 09.11.2026, Vorgesetzte: Anna Schmidt. Benötigt: Laptop, E-Mail, Zugriff Vertriebslaufwerk, Teams-Kanal Vertrieb.
@@ -16,7 +16,7 @@
 ## Checklist
 | # | Task | How | Done |
 |---|---|---|---|
-| 1 | Manager approval for access | Reply from Anna Schmidt in ticket | ✅ |
+| 1 | Manager approval for access | Approved by Anna Schmidt by phone, noted in the ticket | ✅ |
 | 2 | AD account + group `GG_Sales` | `New-UserOnboarding.ps1` ([project 03](https://github.com/BigDougCed/03-powershell-ad-automation)) → user `leyla.yilmaz` | ✅ (group step failed, see INC-1005) |
 | 3 | M365 account + licence | `New-M365User.ps1` / Entra Connect sync → `LIC_M365_BusinessPremium` | ✅ |
 | 4 | Laptop | Autopilot device `NW-NB-003` assigned to her ([project 05](https://github.com/BigDougCed/05-intune-endpoint-management)), ESP completed in test | ✅ |
@@ -24,12 +24,31 @@
 | 6 | Shared mailbox `info@` | FullAccess + SendAs | ✅ |
 | 7 | Credentials | Temporary password given **by phone** to Anna Schmidt; MFA registration on day 1 with a Temporary Access Pass | ✅ |
 | 8 | Welcome sheet | KB-DE-01 "Erste Schritte" printed and placed on the laptop | ✅ |
+| 9 | **Day-1 check (new)** | Visit on the first day: S:, Outlook and Teams open? (lesson from INC-1005) | planned |
 
 ## Customer communication
-> Guten Tag Frau Schmidt, der Arbeitsplatz für Frau Yılmaz ist vorbereitet: Benutzerkonto, E-Mail, Teams-Kanal Vertrieb und Zugriff auf das Vertriebslaufwerk. Das vorläufige Kennwort habe ich Ihnen telefonisch mitgeteilt. Am ersten Tag richtet Frau Yılmaz bei der Anmeldung die Microsoft-Authenticator-App ein, gerne mit unserer Unterstützung (Durchwahl -200).
+**Request (from HR):**
+> „Neue Mitarbeiterin: Leyla Yılmaz, Vertriebsassistentin, Start 14.12.2026, Vorgesetzte: Anna Schmidt. Benötigt: Laptop, E-Mail, Zugriff Vertriebslaufwerk, Teams-Kanal Vertrieb."
+
+**First response (deadline + manager approval before any access):**
+> Guten Tag,
+> vielen Dank für die Meldung, die Anfrage ist unter der Ticketnummer #21023 erfasst.
+> Wir richten den Arbeitsplatz für Frau Yılmaz bis spätestens Freitag, 11.12.2026, ein. Für die Zugriffsrechte benötigen wir noch eine kurze Freigabe von Frau Schmidt als Vorgesetzter. Wir haben sie dazu direkt angefragt.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution:**
+> Guten Tag,
+> der Arbeitsplatz für Frau Yılmaz ist vorbereitet: Benutzerkonto, E-Mail, Laptop, Teams-Kanal Vertrieb und Zugriff auf das Vertriebslaufwerk.
+> Das vorläufige Kennwort haben wir Frau Schmidt telefonisch mitgeteilt. Am ersten Tag richtet Frau Yılmaz bei der Anmeldung die Microsoft-Authenticator-App ein. Wir kommen dazu gerne kurz vorbei und prüfen gemeinsam, ob Laufwerk, Outlook und Teams funktionieren.
+> Einen guten Start für Frau Yılmaz!
+> Viele Grüße, IT-Service-Desk
+
+*The checklist above was kept as an internal note in Zammad (#21023).*
 
 ## Lessons learned
 The automatic group assignment failed silently from the user's point of view (see INC-1005). A **day-1 check** ("can the user open S:, Outlook, Teams?") is now part of the checklist.
 
 ## Lab reproduction
-Ran the full onboarding flow for this user in the lab: CSV → script → M365 → Autopilot VM reset → first sign-in.
+**Simulated.** Needs the domain (project 02), the onboarding script (project 03), Microsoft 365 (project 04) and Autopilot (project 05). The request was worked in Zammad (#21023) with the checklist as an internal note.
+
+*Timeline note:* in the scenario this request comes first and INC-1005 (missing drive on her first day) follows. In the lab I worked INC-1005 a day earlier, so the dates are in reverse order.
