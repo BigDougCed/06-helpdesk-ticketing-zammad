@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-11 09:12 via phone |
+| Opened | 2026-12-08 10:22 via phone (Zammad #21021) |
 | Requester | Sophie Krüger, Warehouse |
 | Category | Security – Phishing |
 | Priority | **P2**: security incident, a password may be compromised |
-| SLA | Response 1 h / resolution 8 h: ✅ response 09:13, contained 09:35, closed 11:30 |
-| Group / agent | 1st-Level (intake) → 2nd-Level M365 & Endpoint / Cedric |
-| Time spent | 75 min |
+| SLA | Response 1 h / resolution 8 h: ✅ met (responded 10:25, resolved 10:27) |
+| Group / agent | 1st-Level intake → **2nd-Level Systems** (routed automatically by the *Phishing fast lane* trigger) / Cedric |
+| Time spent | 20 min |
 
 ## Symptom
 > „Ich habe eine Mail von ‚DHL' bekommen, dass ein Paket nicht zugestellt werden kann. Ich habe auf den Link geklickt und mein Passwort eingegeben. Danach kam nur eine weiße Seite. War das schlimm?"
@@ -31,7 +31,36 @@ Credentials entered on a fake page = **assume compromise**. Thanked her for call
 Convincing parcel-delivery phishing; the user entered her password. **MFA + Conditional Access prevented the account takeover.**
 
 ## Customer communication
-> Guten Tag Frau Krüger, vielen Dank, dass Sie sich sofort gemeldet haben. Genau richtig! Ihr Kennwort ist zurückgesetzt, und wir haben geprüft: Der Angreifer konnte sich nicht anmelden, die Mehrfaktor-Anmeldung hat ihn gestoppt. Die E-Mail haben wir bei allen Kolleginnen und Kollegen entfernt. Erkennungsmerkmal für das nächste Mal: Der Link führte nicht zu dhl.de, sondern zu einer fremden Adresse. Mit der Maus darüberfahren zeigt das Ziel.
+**Customer's report (by phone):**
+> „Ich habe eine Mail von ‚DHL' bekommen, dass ein Paket nicht zugestellt werden kann. Ich habe auf den Link geklickt und mein Passwort eingegeben. Danach kam nur eine weiße Seite. War das schlimm?"
+
+**First response (thank her, act immediately, one clear instruction):**
+> Guten Tag Frau Krüger,
+> vielen Dank, dass Sie sich sofort gemeldet haben. Das war genau richtig! Ihr Anliegen ist unter der Ticketnummer #21021 mit hoher Priorität erfasst.
+> Zur Sicherheit setze ich Ihr Kennwort jetzt sofort zurück. Sie werden dafür kurz abgemeldet. Ich rufe Sie gleich an und gebe Ihnen telefonisch ein vorläufiges Kennwort.
+> Bitte klicken Sie bis dahin keine weiteren Links in dieser E-Mail an und löschen Sie sie noch nicht. Wir brauchen sie für die Prüfung.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution (reassure, thank again, teach one thing):**
+> Guten Tag Frau Krüger,
+> gute Nachricht: Der Angreifer konnte sich nicht in Ihr Konto anmelden. Die Mehrfaktor-Anmeldung hat ihn gestoppt. Ihr Kennwort ist zurückgesetzt, und die E-Mail haben wir bei allen Kolleginnen und Kollegen entfernt.
+> Nochmals danke, dass Sie sich so schnell gemeldet haben. Damit haben Sie dem ganzen Team geholfen.
+> Erkennungsmerkmal für das nächste Mal: Der Link führte nicht zu dhl.de, sondern zu einer fremden Adresse. Wenn Sie mit der Maus über einen Link fahren (ohne zu klicken), sehen Sie unten im Fenster, wohin er wirklich führt.
+> Viele Grüße, IT-Service-Desk
+
+**Internal note in Zammad (#21021):**
+> Sofortmaßnahmen (Eindämmung):
+> 1. Kennwort zurückgesetzt + `Revoke-MgUserSignInSession` (alle bestehenden Sitzungen/Tokens beendet).
+> 2. Anmeldeprotokolle (letzte 24 h): ein Anmeldeversuch von einer IP im Ausland um 09:06 → durch Conditional Access CA004 (außerhalb der EU) blockiert, MFA wäre ebenfalls erforderlich gewesen. Keine erfolgreiche Fremdanmeldung.
+> 3. Postfach auf Persistenz geprüft: Posteingangsregeln (`Get-InboxRule -Mailbox sophie.krueger`), Weiterleitung (`ForwardingSmtpAddress`), neue MFA-Methoden → nichts Verdächtiges.
+>
+> Untersuchung und Bereinigung:
+> 4. Nachrichtenverfolgung: dieselbe Mail ging an 14 Northwind-Benutzer.
+> 5. Mail aus allen 14 Postfächern entfernt (Defender Threat Explorer / Inhaltssuche + Purge).
+> 6. Absender-Domain und URL in der Tenant Allow/Block List gesperrt, Mail als Phishing an Microsoft gemeldet.
+> 7. Die anderen 13 Empfänger kurz per Mail gefragt, ob sie geklickt haben → niemand.
+>
+> Ergebnis: MFA + Conditional Access haben die Kontoübernahme verhindert.
 
 ## Prevention / follow-up
 - Short phishing awareness reminder to all staff (with this example, anonymised)
@@ -40,4 +69,14 @@ Convincing parcel-delivery phishing; the user entered her password. **MFA + Cond
 - KB article [KB-DE-05 Verdächtige E-Mail: was tun?](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-05-verdaechtige-email.md)
 
 ## Lab reproduction
-Sent a harmless "fake DHL" test e-mail from an external address to two lab users; practised message trace, inbox-rule check, session revocation and purge on it. Simulated the foreign sign-in with a VPN connection to a non-EU location → blocked by CA004 in the sign-in log.
+**Zammad automation: reproduced.** The ticket was created as P3 / 1st-Level / *Client – Outlook* on purpose. The **Phishing fast lane** trigger (title contains "phishing") immediately changed it to **2nd-Level Systems, P2 High, Security – Phishing**, and the priority-sync trigger set Zammad's built-in priority to **3 high**:
+
+```text
+Ticket #21021 | Phishing-Mail: Link geklickt und Passwort eingegeben
+Gruppe: 2nd-Level Systems | Prio: 3 high | Level: p2 | Kategorie: security_phishing
+```
+
+![Trigger result](../screenshots/ticket-trigger.png)
+![Full ticket](../screenshots/ticket-detail.png)
+
+**Microsoft 365 part: simulated.** Password reset, session revocation, sign-in log review, inbox-rule check, message trace and purge need Microsoft 365. Planned in project 04: send a harmless "fake DHL" test mail to two lab users and practise each containment step on it.
