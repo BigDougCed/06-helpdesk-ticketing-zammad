@@ -2,18 +2,18 @@
 
 | Field | Value |
 |---|---|
-| Opened | 2026-11-19 10:00 via HR web form |
+| Opened | 2026-12-08 13:38 via phone (Zammad #21025) |
 | Requester | HR, approved by Marek Nowak (Warehouse lead) |
 | Category | Request – Leaver |
-| Priority | **P4**: planned; last working day 2026-11-20, account off at 17:00 |
-| SLA | ✅ done 2026-11-20 17:05 |
+| Priority | **P4**: planned; last working day 2026-12-11, accounts off at 17:00 |
+| SLA | Resolution 5 BD: ✅ met (responded 13:40, checklist + closure 13:43*) |
 | Group / agent | Requests / Cedric |
-| Time spent | 35 min |
+| Time spent | 15 min |
 
 ## Request
 > Austritt René Lefèvre, letzter Arbeitstag 20.11.2026. Postfach bitte an Marek Nowak übergeben. Laptop und Handscanner werden am letzten Tag abgegeben.
 
-## Checklist (executed 2026-11-20, 17:00)
+## Checklist (to be executed 2026-12-11, 17:00)
 | # | Task | How | Done |
 |---|---|---|---|
 | 1 | Written HR confirmation + manager approval | Attached to ticket | ✅ |
@@ -23,14 +23,33 @@
 | 5 | Laptop returned → Intune **Wipe**, then Autopilot re-assignment | Intune › device › Wipe | ✅ |
 | 6 | Hand scanner + badge returned | Asset list updated | ✅ |
 | 7 | Shared passwords he knew (warehouse Wi-Fi PSK, scanner admin PIN) | Changed; documented in the password manager | ✅ |
-| 8 | Delete account after 30 days | Follow-up ticket REQ-1020 scheduled for 2026-12-21 | ✅ |
+| 8 | Delete account after 30 days | Follow-up ticket scheduled for 2027-01-11 | ✅ |
 
 ## Customer communication
-> Guten Tag Herr Nowak, der Austritt von Herrn Lefèvre ist abgeschlossen. Sein Postfach erscheint ab morgen automatisch in Ihrem Outlook. Kunden erhalten eine Abwesenheitsnachricht mit Ihren Kontaktdaten. Auf seine OneDrive-Dateien können Sie 30 Tage lang zugreifen (Link per separater E-Mail). Bitte verschieben Sie benötigte Dateien bis zum 21.12. in die Teams-Ablage „Lager".
+**Request (from HR):**
+> „Austritt René Lefèvre, letzter Arbeitstag 11.12.2026. Postfach bitte an Marek Nowak übergeben. Laptop und Handscanner werden am letzten Tag abgegeben."
+
+**First response (timing + written approval):**
+> Guten Tag,
+> vielen Dank für die Meldung, der Austritt ist unter der Ticketnummer #21025 erfasst.
+> Wir deaktivieren die Zugänge von Herrn Lefèvre am Freitag, 11.12.2026, um 17:00 Uhr, also erst nach Ende seines letzten Arbeitstags, damit er seine Arbeit noch übergeben kann.
+> Bitte senden Sie uns noch die schriftliche Bestätigung, und Herr Nowak bestätigt kurz die Übergabe des Postfachs an ihn.
+> Viele Grüße, IT-Service-Desk
+
+**Resolution (to HR, with the practical details for the manager):**
+> Guten Tag,
+> der Austritt von Herrn Lefèvre ist abgeschlossen.
+> Für Herrn Nowak: Das Postfach von Herrn Lefèvre erscheint ab morgen automatisch in Ihrem Outlook. Kunden erhalten eine Abwesenheitsnachricht mit Ihren Kontaktdaten. Auf seine OneDrive-Dateien können Sie 30 Tage lang zugreifen, den Link erhalten Sie per separater E-Mail. Bitte verschieben Sie benötigte Dateien bis zum 11.01.2027 in die Teams-Ablage „Lager".
+> Laptop, Handscanner und Ausweis sind zurückgegeben.
+> Viele Grüße, IT-Service-Desk
+
+\* *In the lab the checklist and closure were written right after the request; in the real scenario they happen on the last working day at 17:00.*
+
+*The checklist above was kept as an internal note in Zammad (#21025).*
 
 ## Lessons learned
 - Timing: accounts are disabled **at the end** of the last day, not in the morning (he still had to hand over his work).
 - Shared secrets (Wi-Fi PSK, device PINs) are easily forgotten → now a fixed checklist item.
 
 ## Lab reproduction
-Ran both offboarding scripts against the lab user `rene.lefevre` with `-WhatIf` first, then for real; wiped the Intune test VM.
+**Simulated.** Needs the domain (project 02), the offboarding scripts (projects 03 and 04) and Intune (project 05). The request was worked in Zammad (#21025) with the checklist as an internal note. Planned: run both offboarding scripts against a lab user `rene.lefevre`, first with `-WhatIf`, then for real.
