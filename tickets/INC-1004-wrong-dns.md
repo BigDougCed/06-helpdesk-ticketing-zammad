@@ -51,6 +51,19 @@ Drive A: reconnects, intranet loads. ✅
 - KB article [KB-DE-03 Netzlaufwerk nicht verbunden](https://github.com/BigDougCed/07-it-knowledge-base/blob/main/de/KB-DE-03-netzlaufwerk.md)
 
 ## Lab reproduction
+✅ **Reproduced in full 2026-12-16**, now that the Northwind domain exists ([project 01](https://github.com/BigDougCed/01-homelab-build) / [project 02](https://github.com/BigDougCed/02-active-directory-gpo)).
+
+| Step | Command (NW-WS-001, admin) | Result |
+|---|---|---|
+| Break | `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 8.8.8.8, 8.8.4.4` | Same manual setting as in the ticket |
+| "Internet works" | `Resolve-DnsName www.google.com` | Resolves (A and AAAA records) |
+| Internal name | `nslookup nw-dc01.corp.northwind.internal` | *dns.google can't find …: Non-existent domain* |
+| Network path | `ping 10.10.10.10` | Replies → network fine, only DNS is wrong |
+| Share | `dir \\nw-dc01.corp.northwind.internal\Public` | *Cannot find path* → [screenshot](../screenshots/inc-1004-lab-broken.png) |
+| Fix | `Set-DnsClientServerAddress … -ResetServerAddresses`, `ipconfig /flushdns` | DNS back to **10.10.10.10** from DHCP, nslookup answered by NW-DC01, share opens → [screenshot](../screenshots/inc-1004-lab-fixed.png) |
+
+<details><summary>Earlier partial reproduction (2026-12-08, before the domain existed)</summary>
+
 **Partially reproduced** on NW-WS-001 (the lab has no internal domain yet, so I reproduced the
 "wrong DNS server" fault itself):
 - Broke it: `Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 10.99.99.99`
@@ -72,3 +85,5 @@ Drive A: reconnects, intranet loads. ✅
 ![DNS fixed](../screenshots/inc-1004-dns-fixed.png)
 
 Full reproduction with internal names (`nw-dc01`, file shares) follows once the domain is built in project 02.
+
+</details>
