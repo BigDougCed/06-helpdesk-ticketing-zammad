@@ -63,4 +63,17 @@ Added to `GG_Sales`; user signed out and in again.
 - KB: "Why do I have to sign out after getting new permissions?"
 
 ## Lab reproduction
-**Simulated.** The domain isn't built yet. The ticket was worked in Zammad (#21016) as a phone ticket. Planned reproduction in project 02 (Active Directory): create a test user without `GG_Sales`, sign in on NW-WS-001 → no S:; add the group and run only `gpupdate` → still no S:; sign out and in → S: appears, `whoami /groups` lists `GG_Sales`.
+✅ **Reproduced 2026-12-16** in the Northwind domain ([project 02](https://github.com/BigDougCed/02-active-directory-gpo): drive S: is a Group Policy Preference with item-level targeting on `GG_Sales`).
+
+| Step | What I did | Result |
+|---|---|---|
+| 1 | Created `leyla.yilmaz` in `OU=Sales`, but **without** `GG_Sales` (like the colleague in the ticket) | Member of *Domain Users* only |
+| 2 | Leyla signs in on NW-WS-001 | Only **P:**, no S: → [screenshot](../screenshots/inc-1005-no-s-drive.png); `whoami /groups \| findstr GG_` finds nothing |
+| 3 | `Add-ADGroupMember GG_Sales -Members leyla.yilmaz` on NW-DC01 | Group membership correct in AD |
+| 4 | Still in the same session: `gpupdate /force` | Both policy updates succeed, **but `whoami /groups` still shows no GG_ group** → [screenshot](../screenshots/inc-1005-gpupdate-not-enough.png) |
+| 5 | Sign out and in again | `whoami /groups` lists **GG_Sales** and **GG_AllStaff** → [screenshot](../screenshots/inc-1005-token-after-relogin.png); **S:** is mapped → [screenshot](../screenshots/inc-1005-fixed.png) |
+
+**Lessons from the lab:**
+- Group membership lives in the Kerberos ticket that is created at sign-in. `gpupdate` re-applies policies, but it evaluates the targeting against the **old** ticket.
+- `whoami /groups` only shows the groups of the account running that window. My first check was in an administrator window, so it showed the wrong user; run it in the user's own session.
+- The onboarding-script part of the root cause (CSV department `Vertrieb` instead of `Sales`) is tested in [project 03](https://github.com/BigDougCed/03-powershell-ad-automation).

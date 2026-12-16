@@ -62,7 +62,7 @@ All 15 were worked in Zammad between 3 and 8 December 2026: first response, inte
 | 02 | [INC-1002 Outlook crashes on start](tickets/INC-1002-outlook-profile.md) | #21015 | P3 | Simulated → project 04 | Workaround first, safe mode, new profile |
 | 03 | [INC-1003 Warehouse printer queue stuck](tickets/INC-1003-printer-spooler.md) | #21014 | P2 | ✅ **Reproduced** | Print spooler, locked spool file |
 | 04 | [INC-1004 Internet works, shares and intranet don't](tickets/INC-1004-wrong-dns.md) | #21012 | P3 | ✅ **Partially reproduced** | DNS, layered troubleshooting |
-| 05 | [INC-1005 Drive S: missing for new colleague](tickets/INC-1005-drive-mapping.md) | #21016 | P3 | Simulated → project 02 | AGDLP, Kerberos token, sign-out |
+| 05 | [INC-1005 Drive S: missing for new colleague](tickets/INC-1005-drive-mapping.md) | #21016 | P3 | ✅ **Reproduced** (CSV part → project 03) | AGDLP, Kerberos token, sign-out |
 | 06 | [REQ-1006 New hire: Leyla Yılmaz (Sales)](tickets/REQ-1006-onboarding.md) | #21023 | P4 | Simulated → projects 02–05 | Approval, onboarding checklist |
 | 07 | [INC-1007 New phone, Authenticator gone](tickets/INC-1007-mfa-new-phone.md) | #21020 | P3 | Simulated → project 04 | Identity check, TAP, MFA |
 | 08 | [INC-1008 Phishing e-mail, link clicked](tickets/INC-1008-phishing.md) | #21021 | P2 | ✅ **Trigger reproduced**, M365 part → project 04 | Containment, no-blame communication |
