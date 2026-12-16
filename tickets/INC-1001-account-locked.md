@@ -54,4 +54,17 @@ Stale saved credential on another computer kept authenticating with the old pass
 - Shared PCs: GPO "Network access: Do not allow storage of passwords and credentials for network authentication" → change request CHG-0007
 
 ## Lab reproduction
-Simulated. The domain isn't built yet; will be reproduced in project 02 (Active Directory).
+✅ **Reproduced 2026-12-16** in the Northwind domain built in [project 01](https://github.com/BigDougCed/01-homelab-build) / [project 02](https://github.com/BigDougCed/02-active-directory-gpo).
+
+| Step | What I did | Result |
+|---|---|---|
+| Stale credential | On NW-WS-001: `cmdkey /add:NW-DC01 /user:NORTHWIND\juergen.mueller /pass:<old password>` | Saved "Domain Password" entry for NW-DC01, like in the ticket |
+| Bad logons | Repeated logons with the old password from NW-WS-001 (`net use`, then LDAP binds) instead of the scheduled sync | Lockout policy (5 attempts / 15 min, set in project 02) locked the account |
+| Diagnosis on NW-DC01 | `Get-ADUser … LockedOut, BadLogonCount` and event **4740** | **LockedOut: True**, BadLogonCount 5, event 4740 → *Source*: **NW-WS-001** → [screenshot](../screenshots/inc-1001-lockout-source.png) |
+| Fix | `cmdkey /delete:NW-DC01` on NW-WS-001 → [screenshot](../screenshots/inc-1001-cmdkey-removed.png); `Unlock-ADAccount juergen.mueller` → [screenshot](../screenshots/inc-1001-unlocked.png) | LockedOut: False; Jürgen logs in on NW-WS-001 |
+
+**What the lab taught me beyond the ticket:**
+- `net use` repeated with the same wrong password only reached the DC 3 times out of 6: the SMB client stops resending identical failed credentials. LDAP binds counted every time.
+- Event 4740 is logged on the **PDC emulator**, so that is the DC to search. The audit setting *User Account Management* must be on, otherwise there is no lockout source to find.
+- The DC still had the US time zone of the evaluation image: the event showed 2:56 AM for a lockout at 11:56 in Berlin. Fixed with `Set-TimeZone -Id "W. Europe Standard Time"`. Wrong time zones make log correlation across machines confusing.
+- Generic Microsoft account entries in the screenshot are blacked out.

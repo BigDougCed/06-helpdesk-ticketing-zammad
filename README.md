@@ -58,7 +58,7 @@ All 15 were worked in Zammad between 3 and 8 December 2026: first response, inte
 
 | # | Ticket | Zammad | Prio | Lab status | Skills |
 |---|---|---|---|---|---|
-| 01 | [INC-1001 Account locked every morning](tickets/INC-1001-account-locked.md) | #21011 | P3 | Simulated → project 02 | AD lockout source, event 4740 |
+| 01 | [INC-1001 Account locked every morning](tickets/INC-1001-account-locked.md) | #21011 | P3 | ✅ **Reproduced** | AD lockout source, event 4740 |
 | 02 | [INC-1002 Outlook crashes on start](tickets/INC-1002-outlook-profile.md) | #21015 | P3 | Simulated → project 04 | Workaround first, safe mode, new profile |
 | 03 | [INC-1003 Warehouse printer queue stuck](tickets/INC-1003-printer-spooler.md) | #21014 | P2 | ✅ **Reproduced** | Print spooler, locked spool file |
 | 04 | [INC-1004 Internet works, shares and intranet don't](tickets/INC-1004-wrong-dns.md) | #21012 | P3 | ✅ **Partially reproduced** | DNS, layered troubleshooting |
