@@ -52,4 +52,5 @@
 - Shared secrets (Wi-Fi PSK, device PINs) are easily forgotten → now a fixed checklist item.
 
 ## Lab reproduction
-**Simulated.** Needs the domain (project 02), the offboarding scripts (projects 03 and 04) and Intune (project 05). The request was worked in Zammad (#21025) with the checklist as an internal note. Planned: run both offboarding scripts against a lab user `rene.lefevre`, first with `-WhatIf`, then for real.
+✅ **AD part reproduced 2026-12-17.** `rene.lefevre` was created by the onboarding script and offboarded with [`Invoke-UserOffboarding.ps1`](https://github.com/BigDougCed/03-powershell-ad-automation/blob/main/scripts/Invoke-UserOffboarding.ps1), first with `-WhatIf`, then for real (with confirmation): group backup, account disabled, password scrambled, removed from `GG_Warehouse`, moved to `OU=Disabled`, ticket number in the description → [screenshot](https://github.com/BigDougCed/03-powershell-ad-automation/blob/main/screenshots/offboarding.png).
+Still simulated: the M365 part (licence, mailbox → project 04) and the device wipe (project 05).

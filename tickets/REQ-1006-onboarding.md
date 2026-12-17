@@ -49,6 +49,7 @@
 The automatic group assignment failed silently from the user's point of view (see INC-1005). A **day-1 check** ("can the user open S:, Outlook, Teams?") is now part of the checklist.
 
 ## Lab reproduction
-**Simulated.** Needs the domain (project 02), the onboarding script (project 03), Microsoft 365 (project 04) and Autopilot (project 05). The request was worked in Zammad (#21023) with the checklist as an internal note.
+✅ **AD part reproduced 2026-12-17** with [`New-UserOnboarding.ps1`](https://github.com/BigDougCed/03-powershell-ad-automation/blob/main/scripts/New-UserOnboarding.ps1): a CSV with the department typed as `Vertrieb` is now rejected before anything is created ([screenshot](https://github.com/BigDougCed/03-powershell-ad-automation/blob/main/screenshots/validation.png)); with a correct CSV Leyla is recognised as already existing and skipped, the other new hires are created in their OU and `GG_` group ([screenshot](https://github.com/BigDougCed/03-powershell-ad-automation/blob/main/screenshots/users-created.png)).
+Still simulated: Microsoft 365 licence and mailbox (project 04) and Autopilot (project 05).
 
 *Timeline note:* in the scenario this request comes first and INC-1005 (missing drive on her first day) follows. In the lab I worked INC-1005 a day earlier, so the dates are in reverse order.
